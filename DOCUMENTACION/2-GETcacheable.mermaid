@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant API as FastAPI (middleware: Auth, RateLimit, ETag)
+  participant R as Redis (cache / rate limit)
+  participant M as MongoDB (students)
+
+  C->>API: GET /v1/students?limit=50&cursor=...<br/>Headers: Authorization, x-tenant-id, If-None-Match
+  API->>API: Verify JWT (RS256, aud=api, exp) + tenant match
+  API->>R: INCR rl:{tenant}:{path}:{minute} (token bucket)
+  R-->>API: count / TTL
+  alt Excede cupo
+    API-->>C: 429 Too Many Requests (Retry-After)
+  else Dentro de cupo
+    API->>R: GET cache:{tenant}:{path}:{qs}
+    alt Cache HIT
+      API-->>C: 200 items + ETag
+    else Cache MISS
+      API->>M: find students {tenantId, _id > cursor} sort _id limit 50
+      M-->>API: items, next_cursor
+      API->>R: SETEX cache:{tenant}:{path}:{qs} TTL=60 items+ETag
+      API-->>C: 200 items + next_cursor + ETag
+    end
+  end

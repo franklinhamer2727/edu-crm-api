@@ -1,0 +1,7 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String,***REMOVED***,Secuencial TEN-000001,Único
+name,String,***REMOVED***,Nombre comercial,Único
+plan,String,,free | pro,—
+settings,Object,,"Config propia (branding, etc.)",—
+createdAt,Date,***REMOVED***,,—

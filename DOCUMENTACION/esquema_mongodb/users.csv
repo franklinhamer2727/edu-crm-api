@@ -1,0 +1,9 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String | null,,null = global (para global_admin),"{tenantId:1,email:1} Único"
+email,String,***REMOVED***,Login,(arriba)
+passwordHash,String,***REMOVED***,bcrypt,—
+roles,[String],***REMOVED***,global_admin | tenant_admin,—
+active,Bool,***REMOVED***,por defecto ***REMOVED***,—
+plan,String,,según rol,—
+createdAt,Date,***REMOVED***,,—

@@ -1,0 +1,11 @@
+sequenceDiagram
+  autonumber
+  participant U as Admin (pendiente)
+  participant API as FastAPI /v1/auth/verify-email
+  participant DB as MongoDB
+  U->>API: POST /v1/auth/verify-email {token}
+  API->>DB: Validar token, localizar user + tenant
+  API->>DB: set users.emailVerified=***REMOVED***, status=active
+  API->>DB: set tenants.status=active (si corresponde)
+  API-->>U: 200 {emailVerified:***REMOVED***, tenantStatus:"active"}
+  Note over U,API: Si política exige MFA y preference != none, enrolar y verificar MFA antes del primer login

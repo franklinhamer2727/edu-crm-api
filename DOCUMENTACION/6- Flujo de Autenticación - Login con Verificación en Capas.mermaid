@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  participant U as Admin (emailVerified [+ MFA])
+  participant API as FastAPI /v1/auth/login
+  participant DB as Mongo users
+  participant JWT as RS256 JWT
+  U->>API: POST /v1/auth/login {email, password, tenantId}
+  API->>DB: findOne users{tenantId,email}->{passwordHash,roles,plan,emailVerified,mfa}
+  API->>API: verify bcrypt(password)
+  alt Fallo
+    API-->>U: 401 (respuesta uniforme)
+  else Ok
+    API->>API: Check emailVerified == ***REMOVED***
+    API->>API: Si mfa.required -> validar/step-up
+    API->>JWT: build {sub, tenant_id, roles, plan, aud=api, exp}
+    API-->>U: 200 {access_token, token_type:"bearer"}
+  end

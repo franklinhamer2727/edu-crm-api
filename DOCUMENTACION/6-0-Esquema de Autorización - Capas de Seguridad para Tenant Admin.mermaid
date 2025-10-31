@@ -1,0 +1,10 @@
+flowchart TD
+  subgraph Autorización_admin_tenant
+    A1[JWT válido: iss/aud/exp/kid/alg]:::r
+    A2[x-tenant-id == claims.tenant_id]:::r
+    A3[roles incluye 'tenant_admin']:::r
+    A4[emailVerified == ***REMOVED***]:::r
+    A5[Si política: mfa.enabled == ***REMOVED***]:::r
+    A6[ABAC por plan: límites p.ej. free: 2 teachers, 100 students, 5 courses]:::r
+  end
+  classDef r fill:#FFF8E1,stroke:#FF9800,stroke-width:1.2px

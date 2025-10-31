@@ -1,0 +1,10 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String,***REMOVED***,,"{tenantId:1,courseId:1,moduleId:1,studentEmail:1} Único"
+courseId,ObjectId | String,***REMOVED***,,(arriba)
+moduleId,ObjectId | String,***REMOVED***,,(arriba)
+studentEmail,String,***REMOVED***,,(arriba)
+score,Number,***REMOVED***,0–100 (o escala),"{tenantId:1, studentEmail:1}"
+comment,String,,,—
+gradedBy,String,***REMOVED***,email teacher/manager,"{tenantId:1, gradedBy:1}"
+gradedAt,Date,***REMOVED***,,—

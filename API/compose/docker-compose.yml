@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports: ["27017:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    volumes:
+      - mongo_data:/data/db
+      - ../docker/mongo/init:/docker-entrypoint-initdb.d:ro
+  redis:
+    build:
+      context: ../docker/redis
+      dockerfile: Dockerfile
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data/redis_data
+  api:
+    build:
+      context: ..              # el contexto es la carpeta API
+      dockerfile: Dockerfile
+    container_name: api
+    env_file: ../.env          # <-- Asegúrate de tener API/.env
+    working_dir: /app          # /app/app/main.py debe existir
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app --log-level debug
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta tu carpeta local en /app del contenedor
+      - ../:/app:delegated
+    environment:
+      # Logs sin buffer
+      - PYTHONUNBUFFERED=1
+      # Si usas Docker Desktop (Win/Mac), forzar polling de cambios
+      - WATCHFILES_FORCE_POLLING=***REMOVED***
+    depends_on:
+      - mongo
+      - redis
+
+volumes:
+  mongo_data:
+  redis_data:

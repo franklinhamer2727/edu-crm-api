@@ -1,0 +1,7 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String | null,,null si global,"{tenantId:1, action:1, createdAt:1}"
+userId,String | null,,sub del JWT,{userId:1}
+action,String,***REMOVED***,"login_ok, user_created, course_created, …",{action:1}
+meta,Object,,payload contextual,—
+createdAt,Date,***REMOVED***,,—

@@ -1,0 +1,7 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String,***REMOVED***,,"{tenantId:1, courseId:1, studentEmail:1} Único"
+courseId,ObjectId | String,***REMOVED***,Ref a course,(arriba)
+studentEmail,String,***REMOVED***,,(arriba)
+status,String,,active | dropped,—
+createdAt,Date,***REMOVED***,,—

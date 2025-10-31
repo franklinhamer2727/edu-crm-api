@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant API as FastAPI + Uvicorn
+  participant M as MongoDB (users, events)
+
+  C->>API: POST /v1/auth/login {email, password, tenantId}
+  API->>M: findOne users {tenantId, email}
+  M-->>API: user + passwordHash + roles + plan
+  API->>API: verify bcrypt(password, hash)
+  API->>API: build JWT (sub, tenant_id, roles, plan, aud=api, exp)
+  API->>M: insert events {action:"login_ok", tenantId, userId}
+  API-->>C: 200 {access_token, token_type:"bearer"}
+

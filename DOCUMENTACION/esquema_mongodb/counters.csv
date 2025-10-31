@@ -1,0 +1,3 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,String,***REMOVED***,nombre de secuencia (p.ej. 'tenants'),Único
+seq,Number,***REMOVED***,valor actual,—

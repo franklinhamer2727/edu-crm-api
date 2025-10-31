@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> pending_verification : signup
+  pending_verification --> active : verify email (+ MFA si requerido)
+  active --> suspended : política/pago/incumplimiento
+  suspended --> active : regularización
+  active --> [*]

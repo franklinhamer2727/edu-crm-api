@@ -1,0 +1,75 @@
+classDiagram
+  class Tenant {
+    ObjectId _id
+    string tenantId "TEN-000123"  *único*
+    string slug  *único, ^[a-z0-9-]3,30$
+    string name  *3..120*
+    string legalName
+    string country  *ISO-3166-1*
+    string timezone *IANA TZ*
+    string plan "free|pro|enterprise"
+    string billingEmail (req si pro/enterprise)
+    string[] allowedDomains
+    Settings settings
+    string status "pending_verification|active|suspended"
+    Date createdAt
+    ObjectId createdBy
+  }
+
+  class Settings {
+    string logoURL
+    string primaryColor
+    string theme "light|dark|auto"
+    PasswordPolicy password
+    MFAPolicy mfa
+    Limits limits
+    map~string,string~ metadata
+  }
+
+  class PasswordPolicy {
+    int minLength = 10
+    bool upper  = ***REMOVED***
+    bool lower  = ***REMOVED***
+    bool digit  = ***REMOVED***
+    bool symbol = ***REMOVED***
+  }
+
+  class MFAPolicy {
+    bool required
+    string[] allowed = ["totp","sms","none"]
+  }
+
+  class Limits {
+    int maxTeachers
+    int maxStudents
+    int maxCourses
+    int rateLimitRPS
+  }
+
+  class User {
+    ObjectId _id
+    string tenantId
+    string email  *único por tenant*
+    string passwordHash
+    string fullName
+    string phone (E.164)
+    string[] roles  *incluye 'tenant_admin'*
+    string plan (heredado)
+    bool emailVerified = false
+    MFA mfa
+    string status "pending_verification|active|disabled"
+    Date createdAt
+  }
+
+  class MFA {
+    string type "totp|sms|none"
+    string secret (encriptado)
+    bool enabled = false
+  }
+
+  Tenant "1" o-- "1" Settings
+  Tenant "1" o-- "0..*" User
+  Settings "1" o-- "1" PasswordPolicy
+  Settings "1" o-- "1" MFAPolicy
+  Settings "1" o-- "1" Limits
+  User "1" *-- "1" MFA

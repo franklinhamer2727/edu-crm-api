@@ -1,0 +1,8 @@
+flowchart LR
+  subgraph Índices Clave MongoDB
+    A[tenants.slug: unique]
+    B[tenants.tenantId: unique]
+    C[users.tenantId+email: unique]
+    D[users.roles: sparse]
+    E[tenants.plan+status: compound]
+  end

@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant API as FastAPI (Auth, RL, Idempotency)
+  participant R as Redis
+  participant M as MongoDB (students)
+
+  C->>API: POST /v1/students {name, email}\nHeaders: Authorization, x-tenant-id, Idempotency-Key
+  API->>API: Verify JWT + RBAC(students:write) + ABAC(plan)
+  API->>R: SETNX idem:{tenant}:{key} = "LOCK" EX 300
+  alt Ya existe (reintento)
+    API->>R: GET idem:{tenant}:{key}
+    API-->>C: 201/200 con resultado previo (o 409 si conflicto)
+  else Nuevo
+    API->>M: insert students {tenantId, name, email}
+    M-->>API: inserted_id
+    API->>R: SETEX idem:{tenant}:{key} TTL=300 {id, ts}
+    API->>R: DEL cache:{tenant}:/v1/students*  %% invalidación
+    API-->>C: 201 {id}
+  end

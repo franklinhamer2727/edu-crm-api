@@ -1,0 +1,12 @@
+flowchart TD
+  A[App móvil/Web<br/>Pantalla de inicio] --> B[Opción: Iniciar sesión]
+  A --> C[Opción: Crear tenant Self-signup]
+  B --> B1[Formulario Login] -->|JWT| B2[Dashboard según rol]
+  C --> D[Formulario Alta: Tenant + Admin]
+  D --> E[Validaciones completas ver bloque de validación]
+  E --> F{¿Válido?}
+  F -- No --> D
+  F -- Sí --> G[Crear Tenant status=pending_verification]
+  G --> H[Crear Admin rol tenant_admin]
+  H --> I[Enviar verificación de email / Enrolar MFA]
+  I --> J[Admin puede acceder tras verificar email +MFA si requerido]

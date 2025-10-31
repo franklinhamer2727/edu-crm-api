@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph Dev[Developer]
+    GIT["git push main/develop"]
+  end
+
+  subgraph GH[GitHub Actions - CI/CD]
+    LINT[lint + pytest]
+    BUILD[build Docker]
+    PUSH[push image GHCR]
+    DEPLOY[deploy Cloud Run / Render]
+  end
+
+  subgraph Jenkins[Jenkins opcional]
+    K6[k6 load tests]
+    E2E[E2E tests]
+  end
+
+  subgraph Runtime[Runtime]
+    CR[Cloud Run FastAPI]
+    ATLAS[MongoDB Atlas M0]
+    REDIS[Redis Cloud Free]
+  end
+
+  GIT --> LINT --> BUILD --> PUSH --> DEPLOY
+  DEPLOY --> CR
+  CR --- ATLAS
+  CR --- REDIS
+  PUSH -. trigger .-> Jenkins
+  Jenkins --> K6 --> E2E --> CR

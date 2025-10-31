@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph A[Validaciones Tenant]
+        A1[Slug unico y formato]
+        A2[TenantID secuencial]
+        A3[Nombre 3-120 chars]
+        A4[Pais ISO-3166-1]
+        A5[Zona horaria IANA]
+        A6[Plan free-pro-enterprise]
+        A7[Email facturacion]
+        A8[Rate limit]
+        A9[Captcha obligatorio]
+    end
+
+    subgraph B[Validaciones Admin]
+        B1[Email unico por tenant]
+        B2[Politica password]
+        B3[Nombre requerido]
+        B4[Telefono E.164]
+        B5[Aceptar TOS]
+        B6[Aceptar privacidad]
+        B7[Preferencia MFA]
+    end
+
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8 --> A9
+    B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7

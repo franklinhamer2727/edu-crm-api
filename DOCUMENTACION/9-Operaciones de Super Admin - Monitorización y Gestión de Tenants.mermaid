@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant GA as Global Admin
+  participant API as FastAPI (Panel Global)
+  participant DB as MongoDB
+  GA->>API: GET /v1/admin/tenants?filter=...
+  API->>DB: find tenants (todos)
+  DB-->>API: listado + métricas
+  API-->>GA: 200 {tenants}
+  GA->>API: PATCH /v1/admin/tenants/{tenantId} {plan/status/limits/policies}
+  API->>DB: update tenant (auditable)
+  API-->>GA: 200 {ok}
+  note over GA,API: Global Admin controla todos los tenants no crea el admin de cada tenant, el self-signup lo hace el propio tenant_admin

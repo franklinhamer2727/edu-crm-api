@@ -1,0 +1,29 @@
+sequenceDiagram
+  autonumber
+  participant U as Usuario (futuro tenant_admin)
+  participant APP as App/UI
+  participant API as FastAPI /v1/tenants/signup
+  participant RL as Redis (RateLimit/Idem)
+  participant DB as MongoDB (tenants, users, seq)
+  participant MAIL as Email Service
+
+  U->>APP: Tap "Crear Tenant"
+  APP->>API: POST /v1/tenants/signup {tenant + admin}<br/>Headers: X-Captcha-Token, Idempotency-Key
+  API->>API: Verificar Captcha (obligatorio)
+  API->>RL: Rate limit signup por IP/email (p. ej. 10/min)
+  API->>RL: SETNX idem:signup:{email}:{key}="LOCK" EX 86400
+  alt Reintento idempotente
+    RL-->>API: Key existe
+    API-->>APP: 201/200 con resultado previo
+  else Nuevo intento
+    API->>API: Validar esquema y política de contraseña (≥10, mayus, minus, dígito, símbolo)
+    API->>API: Validar country ISO-3166-1, timezone IANA
+    API->>DB: Unicidad slug y reserva (slug:[a-z0-9-]{3,30})
+    API->>DB: Generar tenantId secuencial TEN-000001
+    API->>DB: Insert tenants{ name, legalName, slug, country, tz, plan, billingEmail, allowedDomains, settings, tenantId, status:"pending_verification", createdAt, createdBy: (adminId provisional)}
+    API->>API: Hash bcrypt(admin.password)
+    API->>DB: Insert users{ tenantId, email, passwordHash, fullName, phone, roles:["tenant_admin"], plan(heredado), emailVerified:false, mfa:{type:admin.mfaPreference, enabled:false}, status:"pending_verification", createdAt }
+    API->>MAIL: sendVerificationEmail(admin.email, token exp=24h)
+    API->>RL: SETEX idem:signup:{email}:{key} = {tenantId, adminUserId} 86400
+    API-->>APP: 201 {tenantId, adminUserId, status:"pending_verification"}
+  end

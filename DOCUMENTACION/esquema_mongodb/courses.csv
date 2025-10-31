@@ -1,0 +1,10 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String,***REMOVED***,,"{tenantId:1, code:1} Único"
+courseId,String,***REMOVED***,CRS-... (opcional),"{tenantId:1, courseId:1}"
+code,String,***REMOVED***,Código interno,(arriba)
+name,String,***REMOVED***,,"{tenantId:1, name:1}"
+description,String,,,—
+ownerEmail,String,,Teacher responsable,"{tenantId:1, ownerEmail:1}"
+status,String,,draft | active,—
+createdAt,Date,***REMOVED***,,—

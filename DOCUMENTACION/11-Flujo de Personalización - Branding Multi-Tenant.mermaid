@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant APP as App/UI (Personalización)
+  participant API as FastAPI /v1/tenants/{id}/settings
+  participant DB as MongoDB
+  participant CDN as CDN/Assets
+
+  APP->>API: GET /v1/tenants/{id}/settings (tras login)
+  API->>DB: fetch settings (branding, theme, colors)
+  DB-->>API: settings
+  API-->>APP: 200 {settings}
+  APP->>CDN: GET logoURL / assets del tenant
+  CDN-->>APP: 200 (cacheable)
+  Note over APP: UI aplica tema/colores/logos por tenant

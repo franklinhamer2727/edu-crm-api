@@ -1,0 +1,11 @@
+Campo,Tipo,Req,Descripción,Índices
+_id,ObjectId,***REMOVED***,PK,—
+tenantId,String,***REMOVED***,,"{tenantId:1, courseId:1, order:1}"
+courseId,ObjectId | String,***REMOVED***,Ref a courses,(arriba)
+moduleId,String,***REMOVED***,MOD-... (opcional),"{tenantId:1, moduleId:1}"
+title,String,***REMOVED***,,—
+order,Number,***REMOVED***,Orden,—
+content,Object | String,,markdown/json,—
+status,String,,draft | published,—
+updatedBy,String,,email,—
+updatedAt,Date,,,—
