@@ -3,3 +3,10 @@
 API/.env
 API/.env.example
 **/.env
+
+# envs
+*.env
+**/.env
+.env
+.env.local
+.env.*.local
